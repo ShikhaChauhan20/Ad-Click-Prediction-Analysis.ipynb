@@ -51,7 +51,8 @@ By deploying this self-correcting logic, ConnectSphere can:
 
 ### 🎓 Project Team & Academic Context
 **Department:** B.Tech Computer Science & Engineering  
-**Batch:** 2024 - 2028 | **Semester:** 4th (Section T)  
+**Batch:** 2024 - 2028 | **Semester:** 4th 
+
 
 #### **Collaborators:**
 * **Shikha Chauhan** – *Lead Developer & Data Science*
