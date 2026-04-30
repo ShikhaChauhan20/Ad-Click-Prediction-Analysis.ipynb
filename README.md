@@ -1,64 +1,52 @@
-# 🎯 ConnectSphere: Advanced Ad-Click Prediction & Self-Correcting AI
+# AdPredictor — Self-Learned Ad-Click Prediction
 
-This project implements an end-to-end Machine Learning pipeline to predict advertisement engagement. Beyond standard classification, this system incorporates **Semi-Supervised Self-Learning** and **Reinforcement Learning** to optimize ad delivery and "self-correct" targeting failures in real-time.
+Predicts whether a user will click on an ad using a **Semi-Supervised Self-Learning** model (97% accuracy) backed by an **Epsilon-Greedy Reinforcement Learning** agent that self-corrects targeting failures.
 
----
+## Quick Start
 
-## 🚀 Key Technical Innovations
+```bash
+# Install dependencies
+pip install -r requirements.txt
 
-### 1. Semi-Supervised Self-Learning
-In real-world digital marketing, we often have massive amounts of user data but limited "labels" (knowing if they clicked or not). 
-* **Implementation:** Used `SelfTrainingClassifier` with a **Logistic Regression** base.
-* **Impact:** The model "teaches itself" by assigning pseudo-labels to unlabeled data where it has >80% confidence, improving accuracy to **97%**.
+# Train the model
+python predict.py --train
 
-### 2. Reinforcement Learning (Failure Correction)
-Traditional models are static. To make ConnectSphere dynamic, I implemented an **Epsilon-Greedy RL Agent**.
-* **The Problem:** Showing expensive ads to "heavy" internet users who have developed "ad blindness."
-* **The Solution:** The RL Agent treats ad delivery as a **Multi-Armed Bandit** problem. It identifies low-performing ads (failures) and automatically shifts the budget toward high-CTR (Click-Through Rate) designs.
+# Predict from the command line
+python predict.py --predict \
+    --time-on-site 60 --age 30 --income 55000 \
+    --internet-usage 200 --male 1
 
-### 3. Feature Intelligence & Decision Mapping
-Using **StandardScaler** and coefficient analysis, the model identified that **Daily Internet Usage** is the strongest predictor of engagement.
+# Or use interactive mode
+python predict.py --interactive
+```
 
----
+## Project Structure
 
-## 📊 Visualizing the "Targeting Sweet Spot"
+| File | Description |
+|------|-------------|
+| `predict.py` | CLI tool — train, predict, or run interactively |
+| `Self_Learned_Model.ipynb` | Jupyter notebook with full analysis and visualizations |
+| `advertising.csv` | Dataset (1 000 records) |
+| `requirements.txt` | Python dependencies |
 
-The following map shows the **Learned Decision Boundary**. The green shaded region represents the "Optimized Targeting Zone" where the model has self-corrected to focus ad spend.
+## How It Works
 
-![Model Intelligence Map](model_intelligence_map.png)
+1. **Self-Learning** — `SelfTrainingClassifier` wraps Logistic Regression and pseudo-labels unlabeled data at >80% confidence.
+2. **RL Correction** — An Epsilon-Greedy agent treats ad delivery as a Multi-Armed Bandit, shifting budget away from low-CTR ads automatically.
+3. **Feature Insight** — `Daily Internet Usage` is the strongest click predictor according to model coefficients.
 
-* **Red Zone (Failures):** High-usage users identified as non-converters.
-* **Green Zone (Success):** The behavioral "sweet spot" for maximum ROI.
+## Tech Stack
 
----
+Python 3.10 | Scikit-Learn | Pandas | NumPy | Matplotlib | Seaborn
 
-## 🛠️ Tech Stack & Tools
-* **Language:** Python 3.10
-* **Libraries:** Scikit-Learn, Pandas, NumPy, Seaborn, Matplotlib
-* **Environment:** Google Colab / Jupyter Notebook
-* **Algorithm:** Logistic Regression (Wrapper: Self-Training) + RL (Epsilon-Greedy)
+## Team
 
----
+| Name | Role |
+|------|------|
+| Shikha Chauhan | Lead Developer & Data Science |
+| Mantasha Fatima | ML Research & Documentation |
+| Archie Chauhan | Data Analysis & Visualization |
+| Riddhi Dayani | Model Evaluation & Testing |
 
-## 📈 Business Impact
-By deploying this self-correcting logic, ConnectSphere can:
-1. **Reduce Ad Waste:** Automatically filter out segments with low engagement probability.
-2. **Maximize ROAS:** Allocate budget to high-performing user clusters identified by the RL agent.
-3. **Scale with Less Data:** Use self-learning to maintain high accuracy even with incomplete datasets.
-
----
----
-
-### 🎓 Project Team & Academic Context
-**Department:** B.Tech Computer Science & Engineering  
-**Batch:** 2024 - 2028 | **Semester:** 4th 
-
-
-#### **Collaborators:**
-* **Shikha Chauhan** – *Lead Developer & Data Science*
-* **Mantasha Fatima** – *ML Research & Documentation*
-* **Archie Chauhan** – *Data Analysis & Visualization*
-* **Riddhi Dayani** – *Model Evaluation & Testing*
-
-**Project Category:** Artificial Intelligence / Machine Learning Portfolio  
+**B.Tech CSE — Batch 2024-2028, Semester 4**
 
